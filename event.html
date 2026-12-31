@@ -1,0 +1,408 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>GAME-_-CHANGZ | EVENT</title>
+<style>
+:root {
+  --bg:#FAFCF7;
+  --light:#EFF4EA;
+  --sage:#DCE8D6;
+  --green:#536B55;
+  --dark:#334B38;
+  --muted:#82947D;
+  --border:#E4EBDD;
+}
+* {box-sizing:border-box}
+body {
+  margin:0;
+  background:var(--bg);
+  color:var(--dark);
+  font-family:Arial,sans-serif;
+}
+header {
+  background:white;
+  padding:20px 7%;
+  border-bottom:1px solid var(--border);
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+  flex-wrap:wrap;
+  gap:15px;
+}
+.logo {font-size:21px;font-weight:900}
+.tag {font-size:10px;color:var(--muted);margin-top:5px}
+nav {display:flex;gap:17px;flex-wrap:wrap}
+nav a {
+  text-decoration:none;
+  color:var(--green);
+  font-size:12px;
+  font-weight:bold;
+}
+nav a.active {
+  color:var(--dark);
+  border-bottom:2px solid #B9CEB5;
+  padding-bottom:5px;
+}
+main {max-width:1000px;margin:40px auto;padding:0 22px}
+.eyebrow {font-size:11px;letter-spacing:2px;color:var(--muted)}
+h1 {font-size:34px;margin:12px 0 8px}
+.sub {font-size:13px;color:var(--muted)}
+.stats {
+  display:grid;
+  grid-template-columns:repeat(3,1fr);
+  gap:14px;
+  margin:28px 0;
+}
+.stat {
+  background:white;
+  border:1px solid var(--border);
+  border-radius:13px;
+  padding:20px;
+}
+.stat small {color:var(--muted);font-size:11px}
+.stat strong {display:block;font-size:25px;margin-top:10px}
+.panel {
+  background:white;
+  border:1px solid var(--border);
+  border-radius:14px;
+  padding:24px;
+  margin-bottom:20px;
+}
+.panel h2 {font-size:17px;margin:0 0 18px}
+.field {display:flex;flex-direction:column;gap:8px;margin-bottom:15px}
+.field label {font-size:12px;color:var(--muted)}
+input,textarea {
+  width:100%;
+  border:1px solid var(--border);
+  border-radius:9px;
+  padding:13px;
+  color:var(--dark);
+  background:var(--bg);
+  font:14px Arial,sans-serif;
+  outline:none;
+}
+textarea {min-height:110px;resize:vertical;line-height:1.6}
+input:focus,textarea:focus {border-color:#B9CEB5}
+.form-grid {
+  display:grid;
+  grid-template-columns:1fr 1fr;
+  gap:14px;
+}
+button {
+  border:0;
+  border-radius:8px;
+  padding:11px 17px;
+  background:var(--sage);
+  color:var(--dark);
+  font-weight:bold;
+  cursor:pointer;
+}
+button:hover {background:#C8DCC1}
+button.primary {background:var(--green);color:white}
+button.delete {background:#F5E9E6;color:#8A5147}
+button.join {background:#E5EEE0}
+.actions {display:flex;gap:10px;flex-wrap:wrap}
+.event-item {
+  border:1px solid var(--border);
+  border-radius:13px;
+  padding:20px;
+  margin-bottom:13px;
+  background:white;
+}
+.event-top {
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+  gap:10px;
+  flex-wrap:wrap;
+  margin-bottom:13px;
+}
+.event-title {font-size:17px;font-weight:bold}
+.event-date {font-size:12px;color:var(--muted)}
+.event-content {font-size:13px;line-height:1.8;white-space:pre-wrap}
+.status {
+  display:inline-block;
+  border-radius:20px;
+  padding:6px 10px;
+  font-size:10px;
+  font-weight:bold;
+}
+.upcoming {background:#E8ECEC;color:#627171}
+.ongoing {background:#DDEDE4;color:#47745A}
+.ended {background:#F0E1D7;color:#966A4E}
+.participants {
+  margin-top:17px;
+  padding:14px;
+  background:var(--light);
+  border-radius:9px;
+}
+.participants h3 {font-size:12px;margin:0 0 10px}
+.participant-list {font-size:12px;line-height:1.9;color:var(--green)}
+.event-actions {display:flex;gap:8px;flex-wrap:wrap;margin-top:15px}
+.empty {text-align:center;color:var(--muted);padding:35px}
+.note {font-size:11px;color:var(--muted);line-height:1.7;margin-top:14px}
+footer {text-align:center;padding:35px;color:var(--muted);font-size:11px}
+@media(max-width:650px) {
+  header {padding:18px 20px}
+  nav {gap:11px}
+  nav a {font-size:10px}
+  main {margin-top:28px}
+  .stats {grid-template-columns:1fr}
+  .form-grid {grid-template-columns:1fr}
+  .panel {padding:17px}
+}
+</style>
+</head>
+<body>
+
+<header>
+  <div>
+    <div class="logo">GAME-_-CHANGZ</div>
+    <div class="tag">KAKAO PUBG PC CLAN</div>
+  </div>
+  <nav>
+    <a href="index.html">HOME</a>
+    <a href="dashboard.html">DASHBOARD</a>
+    <a href="ranking.html">RANKING</a>
+    <a href="team.html">TEAM</a>
+    <a href="members.html">MEMBERS</a>
+    <a href="notice.html">NOTICE</a>
+    <a class="active" href="event.html">EVENT</a>
+  </nav>
+</header>
+
+<main>
+  <div class="eyebrow">CLAN COMMUNITY</div>
+  <h1>EVENT BOARD</h1>
+  <div class="sub">GAME-_-CHANGZ 클랜 이벤트 관리</div>
+
+  <section class="stats">
+    <div class="stat">
+      <small>TOTAL EVENTS</small>
+      <strong id="totalCount">0</strong>
+    </div>
+    <div class="stat">
+      <small>UPCOMING</small>
+      <strong id="upcomingCount">0</strong>
+    </div>
+    <div class="stat">
+      <small>ONGOING</small>
+      <strong id="ongoingCount">0</strong>
+    </div>
+  </section>
+
+  <section class="panel">
+    <h2>01 · CREATE EVENT</h2>
+
+    <div class="field">
+      <label for="eventTitle">이벤트 이름</label>
+      <input id="eventTitle" maxlength="100" placeholder="예: 주말 클랜 내전">
+    </div>
+
+    <div class="form-grid">
+      <div class="field">
+        <label for="eventDate">이벤트 날짜</label>
+        <input id="eventDate" type="date">
+      </div>
+      <div class="field">
+        <label for="eventTime">이벤트 시간</label>
+        <input id="eventTime" type="time">
+      </div>
+    </div>
+
+    <div class="field">
+      <label for="eventContent">이벤트 내용</label>
+      <textarea id="eventContent" maxlength="3000" placeholder="이벤트 내용과 참여 방법을 입력해 주세요."></textarea>
+    </div>
+
+    <div class="actions">
+      <button class="primary" onclick="addEvent()">이벤트 등록</button>
+      <button onclick="clearForm()">초기화</button>
+    </div>
+
+    <p class="note">
+      현재는 브라우저 내 임시 저장 방식입니다. 공용 이벤트 관리 기능은 추후 데이터베이스 연결이 필요합니다.
+    </p>
+  </section>
+
+  <section class="panel">
+    <h2>02 · EVENT LIST</h2>
+    <div id="eventList">
+      <div class="empty">등록된 이벤트가 없습니다.</div>
+    </div>
+  </section>
+</main>
+
+<footer>GAME-_-CHANGZ © 2027 · EVENT BOARD</footer>
+
+<script>
+let events = [];
+
+function addEvent() {
+  const title = document.getElementById("eventTitle").value.trim();
+  const date = document.getElementById("eventDate").value;
+  const time = document.getElementById("eventTime").value;
+  const content = document.getElementById("eventContent").value.trim();
+
+  if (!title || !date || !time || !content) {
+    alert("모든 항목을 입력해 주세요!");
+    return;
+  }
+
+  const eventDate = new Date(date + "T" + time + ":00");
+  if (Number.isNaN(eventDate.getTime())) {
+    alert("올바른 날짜와 시간을 입력해 주세요!");
+    return;
+  }
+
+  events.push({
+    id: Date.now(),
+    title,
+    date,
+    time,
+    content,
+    participants: []
+  });
+
+  clearForm();
+  renderEvents();
+}
+
+function clearForm() {
+  document.getElementById("eventTitle").value = "";
+  document.getElementById("eventDate").value = "";
+  document.getElementById("eventTime").value = "";
+  document.getElementById("eventContent").value = "";
+}
+
+function getStatus(event) {
+  const now = new Date();
+  const start = new Date(event.date + "T" + event.time + ":00");
+  const end = new Date(start.getTime() + 3 * 60 * 60 * 1000);
+
+  if (now < start) return ["진행 예정","upcoming"];
+  if (now <= end) return ["진행 중","ongoing"];
+  return ["종료","ended"];
+}
+
+function joinEvent(id) {
+  const event = events.find(item => item.id === id);
+  if (!event) return;
+
+  const name = prompt("참가할 닉네임을 입력해 주세요!");
+  if (!name || !name.trim()) return;
+
+  const nickname = name.trim();
+
+  if (event.participants.some(p => p.toLowerCase() === nickname.toLowerCase())) {
+    alert("이미 참가 신청한 닉네임입니다!");
+    return;
+  }
+
+  event.participants.push(nickname);
+  renderEvents();
+}
+
+function deleteEvent(id) {
+  if (!confirm("이벤트를 삭제할까요?")) return;
+  events = events.filter(item => item.id !== id);
+  renderEvents();
+}
+
+function renderEvents() {
+  const list = document.getElementById("eventList");
+  list.innerHTML = "";
+
+  const sorted = [...events].sort((a,b) =>
+    new Date(a.date + "T" + a.time) -
+    new Date(b.date + "T" + b.time)
+  );
+
+  let upcoming = 0;
+  let ongoing = 0;
+
+  if (sorted.length === 0) {
+    list.innerHTML =
+      '<div class="empty">등록된 이벤트가 없습니다.</div>';
+  }
+
+  sorted.forEach(event => {
+    const [status, className] = getStatus(event);
+
+    if (className === "upcoming") upcoming++;
+    if (className === "ongoing") ongoing++;
+
+    const box = document.createElement("article");
+    box.className = "event-item";
+
+    const top = document.createElement("div");
+    top.className = "event-top";
+
+    const title = document.createElement("div");
+    title.className = "event-title";
+    title.textContent = event.title;
+
+    const badge = document.createElement("span");
+    badge.className = "status " + className;
+    badge.textContent = status;
+
+    top.appendChild(title);
+    top.appendChild(badge);
+
+    const date = document.createElement("div");
+    date.className = "event-date";
+    date.textContent = event.date + " · " + event.time;
+
+    const content = document.createElement("div");
+    content.className = "event-content";
+    content.textContent = event.content;
+
+    const participants = document.createElement("div");
+    participants.className = "participants";
+
+    const heading = document.createElement("h3");
+    heading.textContent = "참가자 (" + event.participants.length + "명)";
+
+    const names = document.createElement("div");
+    names.className = "participant-list";
+    names.textContent = event.participants.length
+      ? event.participants.join(" · ")
+      : "아직 참가자가 없습니다.";
+
+    participants.appendChild(heading);
+    participants.appendChild(names);
+
+    const actions = document.createElement("div");
+    actions.className = "event-actions";
+
+    const join = document.createElement("button");
+    join.className = "join";
+    join.textContent = "참가 신청";
+    join.onclick = () => joinEvent(event.id);
+
+    const del = document.createElement("button");
+    del.className = "delete";
+    del.textContent = "삭제";
+    del.onclick = () => deleteEvent(event.id);
+
+    actions.appendChild(join);
+    actions.appendChild(del);
+
+    box.appendChild(top);
+    box.appendChild(date);
+    box.appendChild(content);
+    box.appendChild(participants);
+    box.appendChild(actions);
+
+    list.appendChild(box);
+  });
+
+  document.getElementById("totalCount").textContent = events.length;
+  document.getElementById("upcomingCount").textContent = upcoming;
+  document.getElementById("ongoingCount").textContent = ongoing;
+}
+</script>
+</body>
+</html>
