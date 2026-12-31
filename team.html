@@ -1,0 +1,296 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>GAME-_-CHANGZ | TEAM</title>
+<style>
+:root {
+  --bg:#FAFCF7;
+  --light:#EFF4EA;
+  --sage:#DCE8D6;
+  --green:#536B55;
+  --dark:#334B38;
+  --muted:#82947D;
+  --border:#E4EBDD;
+}
+* { box-sizing:border-box; }
+body {
+  margin:0;
+  background:var(--bg);
+  color:var(--dark);
+  font-family:Arial,sans-serif;
+}
+header {
+  background:white;
+  padding:20px 7%;
+  border-bottom:1px solid var(--border);
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+  flex-wrap:wrap;
+  gap:15px;
+}
+.logo { font-size:21px;font-weight:900; }
+.tag { color:var(--muted);font-size:10px;margin-top:5px; }
+nav { display:flex;gap:18px;flex-wrap:wrap; }
+nav a {
+  color:var(--green);
+  text-decoration:none;
+  font-size:12px;
+  font-weight:bold;
+}
+nav a.active {
+  color:var(--dark);
+  border-bottom:2px solid #B9CEB5;
+  padding-bottom:5px;
+}
+main { max-width:1000px;margin:40px auto;padding:0 22px; }
+.heading { margin-bottom:28px; }
+.eyebrow { color:var(--muted);font-size:11px;letter-spacing:2px; }
+h1 { font-size:34px;margin:12px 0 8px; }
+.sub { color:var(--muted);font-size:13px; }
+.panel {
+  background:white;
+  border:1px solid var(--border);
+  border-radius:15px;
+  padding:24px;
+  margin-bottom:20px;
+}
+.panel h2 { font-size:17px;margin:0 0 17px; }
+textarea {
+  width:100%;
+  min-height:150px;
+  border:1px solid var(--border);
+  border-radius:10px;
+  padding:14px;
+  font:14px Arial,sans-serif;
+  color:var(--dark);
+  resize:vertical;
+  outline:none;
+}
+textarea:focus {
+  border-color:var(--sage);
+}
+.controls {
+  display:flex;
+  align-items:center;
+  gap:15px;
+  flex-wrap:wrap;
+  margin-top:18px;
+}
+select {
+  border:1px solid var(--border);
+  background:var(--bg);
+  color:var(--dark);
+  padding:12px;
+  border-radius:9px;
+}
+button {
+  border:0;
+  background:#DCE8D6;
+  color:#334B38;
+  padding:13px 22px;
+  border-radius:9px;
+  font-weight:bold;
+  cursor:pointer;
+}
+button:hover { background:#C8DCC1; }
+button.primary {
+  background:#536B55;
+  color:white;
+}
+button.primary:hover { background:#405B43; }
+.results {
+  display:grid;
+  grid-template-columns:repeat(2,1fr);
+  gap:15px;
+  margin-top:20px;
+}
+.team {
+  background:var(--light);
+  border:1px solid var(--border);
+  border-radius:13px;
+  padding:20px;
+}
+.team h3 {
+  margin:0 0 14px;
+  font-size:15px;
+}
+.member {
+  background:white;
+  border-radius:8px;
+  padding:12px;
+  margin-top:8px;
+  font-size:13px;
+}
+.message {
+  color:var(--muted);
+  font-size:12px;
+  margin-top:12px;
+}
+footer {
+  text-align:center;
+  padding:40px;
+  color:var(--muted);
+  font-size:11px;
+}
+@media(max-width:650px) {
+  header { padding:18px 20px; }
+  nav { gap:12px; }
+  nav a { font-size:10px; }
+  main { margin-top:28px; }
+  h1 { font-size:29px; }
+  .results { grid-template-columns:1fr; }
+  .panel { padding:17px; }
+}
+</style>
+</head>
+<body>
+
+<header>
+  <div>
+    <div class="logo">GAME-_-CHANGZ</div>
+    <div class="tag">KAKAO PUBG PC CLAN</div>
+  </div>
+  <nav>
+    <a href="index.html">HOME</a>
+    <a href="dashboard.html">DASHBOARD</a>
+    <a href="ranking.html">RANKING</a>
+    <a class="active" href="team.html">TEAM</a>
+    <a href="notice.html">NOTICE</a>
+    <a href="event.html">EVENT</a>
+  </nav>
+</header>
+
+<main>
+  <section class="heading">
+    <div class="eyebrow">CUSTOM MATCH</div>
+    <h1>TEAM RANDOMIZER</h1>
+    <div class="sub">
+      참가자를 입력하고 랜덤으로 팀을 나눠보세요.
+    </div>
+  </section>
+
+  <section class="panel">
+    <h2>01 · PLAYER LIST</h2>
+    <textarea id="players" placeholder="클랜원 닉네임을 한 줄에 한 명씩 입력해 주세요.&#10;&#10;예시:&#10;PLAYER 01&#10;PLAYER 02&#10;PLAYER 03&#10;PLAYER 04"></textarea>
+
+    <div class="controls">
+      <label for="teamCount">팀 개수</label>
+      <select id="teamCount">
+        <option value="2">2팀</option>
+        <option value="3">3팀</option>
+        <option value="4" selected>4팀</option>
+        <option value="5">5팀</option>
+      </select>
+      <button class="primary" onclick="makeTeams()">팀 자동 편성</button>
+    </div>
+    <div class="message" id="status">
+      참가자 닉네임을 입력해 주세요.
+    </div>
+  </section>
+
+  <section class="panel">
+    <h2>02 · TEAM RESULT</h2>
+    <div id="results" class="results">
+      <div class="message">
+        아직 팀이 편성되지 않았습니다.
+      </div>
+    </div>
+    <div class="controls">
+      <button onclick="makeTeams()">다시 섞기 ↻</button>
+      <button onclick="copyTeams()">결과 복사</button>
+    </div>
+  </section>
+</main>
+
+<footer>GAME-_-CHANGZ © 2027 · TEAM RANDOMIZER</footer>
+
+<script>
+let currentTeams = [];
+
+function makeTeams() {
+  const input = document.getElementById("players").value;
+  const count = Number(document.getElementById("teamCount").value);
+
+  const players = [...new Set(
+    input.split(/\n/)
+      .map(name => name.trim())
+      .filter(name => name.length > 0)
+  )];
+
+  const status = document.getElementById("status");
+  const results = document.getElementById("results");
+
+  if (players.length < count) {
+    status.textContent = "팀 개수보다 참가자가 많아야 해요!";
+    results.innerHTML = "";
+    currentTeams = [];
+    return;
+  }
+
+  for (let i = players.length - 1; i > 0; i--) {
+    const j = Math.floor(Math.random() * (i + 1));
+    [players[i], players[j]] = [players[j], players[i]];
+  }
+
+  currentTeams = Array.from({length:count}, () => []);
+
+  players.forEach((player, index) => {
+    currentTeams[index % count].push(player);
+  });
+
+  results.innerHTML = "";
+
+  currentTeams.forEach((team, index) => {
+    const box = document.createElement("div");
+    box.className = "team";
+
+    const heading = document.createElement("h3");
+    heading.textContent = "TEAM " + String.fromCharCode(65 + index);
+    box.appendChild(heading);
+
+    team.forEach(player => {
+      const member = document.createElement("div");
+      member.className = "member";
+      member.textContent = player;
+      box.appendChild(member);
+    });
+
+    results.appendChild(box);
+  });
+
+  status.textContent =
+    players.length + "명 참가 · " + count + "팀 편성 완료!";
+}
+
+function copyTeams() {
+  if (!currentTeams.length) {
+    alert("먼저 팀을 편성해 주세요!");
+    return;
+  }
+
+  const text = currentTeams.map((team, index) =>
+    "TEAM " + String.fromCharCode(65 + index) +
+    "\n" + team.join("\n")
+  ).join("\n\n");
+
+  if (navigator.clipboard && window.isSecureContext) {
+    navigator.clipboard.writeText(text)
+      .then(() => alert("팀 결과를 복사했어요!"))
+      .catch(() => alert("복사에 실패했어요."));
+  } else {
+    const area = document.createElement("textarea");
+    area.value = text;
+    document.body.appendChild(area);
+    area.select();
+    document.execCommand("copy");
+    area.remove();
+    alert("팀 결과를 복사했어요!");
+  }
+}
+</script>
+
+</body>
+</html>
