@@ -1,0 +1,398 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>GAME-_-CHANGZ | MEMBERS</title>
+<style>
+:root {
+  --bg:#FAFCF7;
+  --light:#EFF4EA;
+  --sage:#DCE8D6;
+  --green:#536B55;
+  --dark:#334B38;
+  --muted:#82947D;
+  --border:#E4EBDD;
+}
+* {box-sizing:border-box}
+body {
+  margin:0;
+  background:var(--bg);
+  color:var(--dark);
+  font-family:Arial,sans-serif;
+}
+header {
+  background:white;
+  padding:20px 7%;
+  border-bottom:1px solid var(--border);
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+  flex-wrap:wrap;
+  gap:15px;
+}
+.logo {font-size:21px;font-weight:900}
+.tag {font-size:10px;color:var(--muted);margin-top:5px}
+nav {display:flex;gap:17px;flex-wrap:wrap}
+nav a {
+  text-decoration:none;
+  color:var(--green);
+  font-size:12px;
+  font-weight:bold;
+}
+nav a.active {
+  color:var(--dark);
+  border-bottom:2px solid #B9CEB5;
+  padding-bottom:5px;
+}
+main {max-width:1100px;margin:40px auto;padding:0 22px}
+.eyebrow {font-size:11px;letter-spacing:2px;color:var(--muted)}
+h1 {font-size:34px;margin:12px 0 8px}
+.sub {font-size:13px;color:var(--muted)}
+.stats {
+  display:grid;
+  grid-template-columns:repeat(3,1fr);
+  gap:14px;
+  margin:28px 0;
+}
+.stat {
+  background:white;
+  border:1px solid var(--border);
+  border-radius:13px;
+  padding:20px;
+}
+.stat small {color:var(--muted);font-size:11px}
+.stat strong {display:block;font-size:26px;margin-top:10px}
+.panel {
+  background:white;
+  border:1px solid var(--border);
+  border-radius:14px;
+  padding:24px;
+  margin-bottom:20px;
+}
+.panel h2 {font-size:17px;margin:0 0 18px}
+.form-grid {
+  display:grid;
+  grid-template-columns:repeat(2,1fr);
+  gap:13px;
+}
+.field {display:flex;flex-direction:column;gap:7px}
+.field label {font-size:12px;color:var(--muted)}
+input {
+  width:100%;
+  padding:12px;
+  border:1px solid var(--border);
+  border-radius:8px;
+  outline:none;
+  color:var(--dark);
+  background:var(--bg);
+}
+input:focus {border-color:#B9CEB5}
+button {
+  border:0;
+  border-radius:8px;
+  padding:12px 18px;
+  background:var(--sage);
+  color:var(--dark);
+  font-weight:bold;
+  cursor:pointer;
+}
+button:hover {background:#C8DCC1}
+button.primary {background:var(--green);color:white}
+button.delete {background:#F5E9E6;color:#8A5147}
+.actions {display:flex;gap:10px;flex-wrap:wrap;margin-top:18px}
+.table-wrap {overflow-x:auto}
+table {
+  width:100%;
+  border-collapse:collapse;
+  min-width:720px;
+}
+th,td {
+  padding:15px 12px;
+  border-bottom:1px solid var(--border);
+  text-align:center;
+  font-size:12px;
+}
+th {color:var(--muted);font-weight:bold;background:#FAFCF7}
+td:first-child,th:first-child {text-align:left}
+.tier {
+  display:inline-block;
+  border-radius:20px;
+  padding:6px 10px;
+  font-size:10px;
+  font-weight:bold;
+  background:#EFF4EA;
+}
+.master {background:#F3E8CB;color:#856A31}
+.diamond {background:#E1EAF5;color:#456B99}
+.platinum {background:#DDEDE4;color:#47745A}
+.gold {background:#F5EBD4;color:#927332}
+.silver {background:#E8ECEC;color:#627171}
+.bronze {background:#F0E1D7;color:#966A4E}
+.empty {text-align:center;color:var(--muted);padding:30px}
+.note {font-size:11px;color:var(--muted);line-height:1.7;margin-top:15px}
+footer {text-align:center;padding:35px;color:var(--muted);font-size:11px}
+@media(max-width:650px) {
+  header {padding:18px 20px}
+  nav {gap:11px}
+  nav a {font-size:10px}
+  .stats {grid-template-columns:1fr}
+  .form-grid {grid-template-columns:1fr}
+  main {margin-top:28px}
+  .panel {padding:17px}
+}
+</style>
+</head>
+<body>
+
+<header>
+  <div>
+    <div class="logo">GAME-_-CHANGZ</div>
+    <div class="tag">KAKAO PUBG PC CLAN</div>
+  </div>
+  <nav>
+    <a href="index.html">HOME</a>
+    <a href="dashboard.html">DASHBOARD</a>
+    <a href="ranking.html">RANKING</a>
+    <a href="team.html">TEAM</a>
+    <a class="active" href="members.html">MEMBERS</a>
+    <a href="notice.html">NOTICE</a>
+    <a href="event.html">EVENT</a>
+  </nav>
+</header>
+
+<main>
+  <div class="eyebrow">CLAN MANAGEMENT</div>
+  <h1>CLAN MEMBERS</h1>
+  <div class="sub">클랜원 전적과 자체 티어를 관리하는 공간</div>
+
+  <section class="stats">
+    <div class="stat">
+      <small>CLAN MEMBERS</small>
+      <strong id="memberCount">0</strong>
+    </div>
+    <div class="stat">
+      <small>AVERAGE POINTS</small>
+      <strong id="averagePoints">0</strong>
+    </div>
+    <div class="stat">
+      <small>TOP TIER</small>
+      <strong id="topTier">-</strong>
+    </div>
+  </section>
+
+  <section class="panel">
+    <h2>01 · ADD MEMBER</h2>
+    <div class="form-grid">
+      <div class="field">
+        <label for="nickname">클랜원 닉네임</label>
+        <input id="nickname" placeholder="닉네임 입력">
+      </div>
+      <div class="field">
+        <label for="officialTier">공식 경쟁전 티어</label>
+        <input id="officialTier" placeholder="예: DIAMOND">
+      </div>
+      <div class="field">
+        <label for="kd">K/D</label>
+        <input id="kd" type="number" min="0" max="100" step="0.01" placeholder="예: 2.5">
+      </div>
+      <div class="field">
+        <label for="damage">평균 데미지</label>
+        <input id="damage" type="number" min="0" max="5000" step="1" placeholder="예: 350">
+      </div>
+      <div class="field">
+        <label for="winRate">승률 (%)</label>
+        <input id="winRate" type="number" min="0" max="100" step="0.1" placeholder="예: 15">
+      </div>
+      <div class="field">
+        <label for="avgKills">평균 킬</label>
+        <input id="avgKills" type="number" min="0" max="100" step="0.1" placeholder="예: 2.8">
+      </div>
+    </div>
+    <div class="actions">
+      <button class="primary" onclick="addMember()">클랜원 추가</button>
+      <button onclick="clearForm()">입력 초기화</button>
+    </div>
+    <p class="note">
+      현재는 테스트용 수동 입력 방식입니다. 실제 PUBG 전적 자동 연동은 추후 서버와 공식 API를 연결해야 합니다.
+    </p>
+  </section>
+
+  <section class="panel">
+    <h2>02 · MEMBER RANKING</h2>
+    <div class="table-wrap">
+      <table>
+        <thead>
+          <tr>
+            <th>PLAYER</th>
+            <th>OFFICIAL</th>
+            <th>K/D</th>
+            <th>AVG DMG</th>
+            <th>WIN RATE</th>
+            <th>AVG KILL</th>
+            <th>POINTS</th>
+            <th>CLAN TIER</th>
+            <th>관리</th>
+          </tr>
+        </thead>
+        <tbody id="memberTable">
+          <tr><td colspan="9" class="empty">등록된 클랜원이 없습니다.</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <p class="note">
+      점수는 등록된 클랜원 전체의 기록을 비교해 계산하는 테스트용 상대 점수입니다.
+      K/D 30% · 평균 데미지 30% · 승률 20% · 평균 킬 20%
+    </p>
+  </section>
+</main>
+
+<footer>GAME-_-CHANGZ © 2027 · CLAN MEMBERS</footer>
+
+<script>
+let members = [];
+
+function addMember() {
+  const nickname = document.getElementById("nickname").value.trim();
+  const officialTier = document.getElementById("officialTier").value.trim() || "-";
+
+  const kd = Number(document.getElementById("kd").value);
+  const damage = Number(document.getElementById("damage").value);
+  const winRate = Number(document.getElementById("winRate").value);
+  const avgKills = Number(document.getElementById("avgKills").value);
+
+  if (!nickname) {
+    alert("닉네임을 입력해 주세요!");
+    return;
+  }
+
+  if (members.some(m => m.nickname.toLowerCase() === nickname.toLowerCase())) {
+    alert("이미 등록된 닉네임입니다.");
+    return;
+  }
+
+  const values = [kd, damage, winRate, avgKills];
+  if (values.some(v => !Number.isFinite(v) || v < 0) ||
+      winRate > 100 || kd > 100 || avgKills > 100 || damage > 5000) {
+    alert("전적 수치를 올바르게 입력해 주세요!");
+    return;
+  }
+
+  members.push({nickname, officialTier, kd, damage, winRate, avgKills});
+  clearForm();
+  render();
+}
+
+function clearForm() {
+  ["nickname","officialTier","kd","damage","winRate","avgKills"]
+    .forEach(id => document.getElementById(id).value = "");
+}
+
+function calculateScores() {
+  const keys = ["kd","damage","winRate","avgKills"];
+  const weights = [30,30,20,20];
+
+  const maxValues = keys.map(key =>
+    Math.max(...members.map(m => m[key]), 0)
+  );
+
+  members.forEach(member => {
+    let score = 0;
+
+    keys.forEach((key, i) => {
+      const max = maxValues[i];
+      const ratio = max === 0 ? 0 : member[key] / max;
+      score += ratio * weights[i];
+    });
+
+    member.points = Math.round(score * 10);
+  });
+}
+
+function getTier(points) {
+  if (points >= 900) return ["MASTER","master"];
+  if (points >= 750) return ["DIAMOND","diamond"];
+  if (points >= 600) return ["PLATINUM","platinum"];
+  if (points >= 450) return ["GOLD","gold"];
+  if (points >= 300) return ["SILVER","silver"];
+  return ["BRONZE","bronze"];
+}
+
+function render() {
+  calculateScores();
+
+  members.sort((a,b) => b.points - a.points);
+
+  const table = document.getElementById("memberTable");
+  table.innerHTML = "";
+
+  if (members.length === 0) {
+    table.innerHTML =
+      '<tr><td colspan="9" class="empty">등록된 클랜원이 없습니다.</td></tr>';
+  }
+
+  members.forEach((m,index) => {
+    const [tier, className] = getTier(m.points);
+    const tr = document.createElement("tr");
+
+    const values = [
+      "#" + (index + 1),
+      m.nickname,
+      m.officialTier,
+      m.kd.toFixed(2),
+      Math.round(m.damage),
+      m.winRate.toFixed(1) + "%",
+      m.avgKills.toFixed(1),
+      m.points + " P"
+    ];
+
+    const cells = [
+      "#" + (index + 1) + " " + m.nickname,
+      m.officialTier,
+      m.kd.toFixed(2),
+      Math.round(m.damage),
+      m.winRate.toFixed(1) + "%",
+      m.avgKills.toFixed(1),
+      m.points + " P"
+    ];
+
+    cells.forEach(value => {
+      const td = document.createElement("td");
+      td.textContent = value;
+      tr.appendChild(td);
+    });
+
+    const tierCell = document.createElement("td");
+    const badge = document.createElement("span");
+    badge.className = "tier " + className;
+    badge.textContent = tier;
+    tierCell.appendChild(badge);
+    tr.appendChild(tierCell);
+
+    const actionCell = document.createElement("td");
+    const deleteButton = document.createElement("button");
+    deleteButton.className = "delete";
+    deleteButton.textContent = "삭제";
+    deleteButton.onclick = () => {
+      members.splice(members.indexOf(m),1);
+      render();
+    };
+    actionCell.appendChild(deleteButton);
+    tr.appendChild(actionCell);
+
+    table.appendChild(tr);
+  });
+
+  document.getElementById("memberCount").textContent = members.length;
+
+  const average = members.length
+    ? Math.round(members.reduce((sum,m) => sum + m.points,0) / members.length)
+    : 0;
+
+  document.getElementById("averagePoints").textContent = average;
+  document.getElementById("topTier").textContent =
+    members.length ? getTier(members[0].points)[0] : "-";
+}
+</script>
+</body>
+</html>
