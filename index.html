@@ -3,178 +3,79 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>GAME-_-CHANGZ | CLAN</title>
+<title>GAME-_-CHANGZ | HOME</title>
 <style>
-* { box-sizing: border-box; }
-
 :root {
-  --bg: #FAFCF7;
-  --sage-light: #EFF4EA;
-  --sage: #DCE8D6;
-  --sage-point: #B9CEB5;
-  --green: #536B55;
-  --dark: #334B38;
-  --muted: #82947D;
-  --white: #FFFFFF;
-  --border: #E4EBDD;
+  --bg:#FAFCF7;
+  --light:#EFF4EA;
+  --sage:#DCE8D6;
+  --green:#536B55;
+  --dark:#334B38;
+  --muted:#82947D;
 }
-
+* { box-sizing:border-box; }
 body {
-  margin: 0;
-  background: var(--bg);
-  color: var(--dark);
-  font-family: Arial, sans-serif;
+  margin:0;
+  background:var(--bg);
+  color:var(--dark);
+  font-family:Arial,sans-serif;
 }
-
 header {
-  background: var(--white);
-  border-bottom: 1px solid var(--border);
-  padding: 20px 7%;
-  display: flex;
-  justify-content: space-between;
-  align-items: center;
+  background:white;
+  padding:20px 7%;
+  border-bottom:1px solid #E4EBDD;
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+  flex-wrap:wrap;
+  gap:15px;
 }
-
-.logo {
-  font-size: 22px;
-  font-weight: 900;
-  letter-spacing: -1px;
+.logo { font-size:21px;font-weight:900; }
+.tag { color:var(--muted);font-size:10px;margin-top:5px; }
+nav { display:flex;gap:18px;flex-wrap:wrap; }
+nav a {
+  color:var(--green);
+  text-decoration:none;
+  font-size:12px;
+  font-weight:bold;
 }
-
-.tag {
-  color: var(--muted);
-  font-size: 11px;
-  letter-spacing: 1px;
-}
-
-nav {
-  display: flex;
-  gap: 22px;
-  color: var(--green);
-  font-size: 13px;
-}
-
-main {
-  max-width: 1100px;
-  margin: 45px auto;
-  padding: 0 22px;
-}
-
+nav a:hover { color:#A0B99A; }
+main { max-width:1100px;margin:45px auto;padding:0 22px; }
 .hero {
-  background: var(--sage-light);
-  border: 1px solid var(--border);
-  border-radius: 18px;
-  padding: 42px;
-  margin-bottom: 28px;
+  background:var(--light);
+  border:1px solid #E4EBDD;
+  border-radius:18px;
+  padding:55px 40px;
 }
-
-.eyebrow {
-  color: var(--muted);
-  font-size: 11px;
-  letter-spacing: 2px;
-  font-weight: bold;
+.eyebrow { color:var(--muted);font-size:11px;letter-spacing:2px; }
+h1 { font-size:40px;margin:15px 0; }
+.sub { color:var(--muted);font-size:14px; }
+.cards {
+  display:grid;
+  grid-template-columns:repeat(3,1fr);
+  gap:15px;
+  margin-top:25px;
 }
-
-h1 {
-  font-size: 38px;
-  margin: 12px 0;
-  letter-spacing: -1px;
+.card {
+  background:white;
+  border:1px solid #E4EBDD;
+  border-radius:14px;
+  padding:25px;
 }
-
-.sub {
-  color: var(--muted);
-  font-size: 14px;
-}
-
-.top {
-  display: grid;
-  grid-template-columns: repeat(3, 1fr);
-  gap: 16px;
-  margin-bottom: 25px;
-}
-
-.player {
-  background: var(--white);
-  border: 1px solid var(--border);
-  border-radius: 14px;
-  padding: 25px 12px;
-  text-align: center;
-}
-
-.rank {
-  font-size: 34px;
-  font-weight: 900;
-  color: var(--sage-point);
-}
-
-.name {
-  font-size: 14px;
-  font-weight: bold;
-  margin-top: 10px;
-}
-
-.points {
-  font-size: 11px;
-  color: var(--muted);
-  margin-top: 7px;
-}
-
-.panel {
-  background: var(--white);
-  border: 1px solid var(--border);
-  border-radius: 15px;
-  padding: 25px;
-}
-
-.panel h2 {
-  font-size: 17px;
-  margin-top: 0;
-}
-
-table {
-  width: 100%;
-  border-collapse: collapse;
-}
-
-th, td {
-  padding: 17px 10px;
-  text-align: left;
-  border-bottom: 1px solid #EDF1E9;
-}
-
-th {
-  color: var(--muted);
-  font-size: 11px;
-}
-
-td {
-  font-size: 13px;
-}
-
-footer {
-  text-align: center;
-  color: var(--muted);
-  padding: 40px 10px;
-  font-size: 11px;
-}
-
-@media(max-width:600px) {
-  header { padding: 18px 20px; }
-  .logo { font-size: 17px; }
-  nav { display: none; }
-  main { margin-top: 25px; }
-  .hero { padding: 27px 22px; }
-  h1 { font-size: 29px; }
-  .top { gap: 8px; }
-  .player { padding: 20px 5px; }
-  .rank { font-size: 27px; }
-  .name { font-size: 11px; }
-  .panel { padding: 17px; }
-  th, td { padding: 13px 5px; font-size: 11px; }
+.card h3 { color:var(--muted);font-size:12px; }
+.card p { font-size:22px;font-weight:bold;margin-bottom:0; }
+footer { text-align:center;padding:40px;color:var(--muted);font-size:11px; }
+@media(max-width:650px) {
+  header { padding:18px 20px; }
+  nav { gap:12px; }
+  nav a { font-size:11px; }
+  main { margin-top:25px; }
+  .hero { padding:35px 23px; }
+  h1 { font-size:30px; }
+  .cards { grid-template-columns:1fr; }
 }
 </style>
 </head>
-
 <body>
 <header>
   <div>
@@ -182,61 +83,40 @@ footer {
     <div class="tag">KAKAO PUBG PC CLAN</div>
   </div>
   <nav>
-    <span>HOME</span>
-    <span>RANKING</span>
-    <span>NOTICE</span>
-    <span>EVENT</span>
+    <a href="index.html">HOME</a>
+    <a href="dashboard.html">DASHBOARD</a>
+    <a href="ranking.html">RANKING</a>
+    <a href="team.html">TEAM</a>
+    <a href="notice.html">NOTICE</a>
+    <a href="event.html">EVENT</a>
   </nav>
 </header>
 
 <main>
   <section class="hero">
     <div class="eyebrow">WELCOME TO GAME-_-CHANGZ</div>
-    <h1>CLAN RANKING</h1>
+    <h1>CLAN COMMUNITY</h1>
     <div class="sub">
-      우리 클랜의 기록과 순위를 확인하세요.
+      GAME-_-CHANGZ 클랜 전용 커뮤니티에 오신 것을 환영합니다.
     </div>
   </section>
 
-  <section class="top">
-    <div class="player">
-      <div class="rank">01</div>
-      <div class="name">TOP PLAYER</div>
-      <div class="points">1ST PLACE</div>
+  <section class="cards">
+    <div class="card">
+      <h3>CLAN MEMBERS</h3>
+      <p>MEMBERS</p>
     </div>
-    <div class="player">
-      <div class="rank">02</div>
-      <div class="name">PLAYER</div>
-      <div class="points">2ND PLACE</div>
+    <div class="card">
+      <h3>CLAN RANKING</h3>
+      <p>RANKING</p>
     </div>
-    <div class="player">
-      <div class="rank">03</div>
-      <div class="name">PLAYER</div>
-      <div class="points">3RD PLACE</div>
+    <div class="card">
+      <h3>CLAN COMMUNITY</h3>
+      <p>NOTICE</p>
     </div>
-  </section>
-
-  <section class="panel">
-    <h2>MEMBER RANKING</h2>
-    <table>
-      <thead>
-        <tr>
-          <th>RANK</th>
-          <th>PLAYER</th>
-          <th>POINTS</th>
-        </tr>
-      </thead>
-      <tbody>
-        <tr><td>01</td><td>PLAYER 01</td><td>0</td></tr>
-        <tr><td>02</td><td>PLAYER 02</td><td>0</td></tr>
-        <tr><td>03</td><td>PLAYER 03</td><td>0</td></tr>
-      </tbody>
-    </table>
   </section>
 </main>
 
-<footer>
-  GAME-_-CHANGZ © 2027 · CLAN COMMUNITY
-</footer>
+<footer>GAME-_-CHANGZ © 2027 · CLAN COMMUNITY</footer>
 </body>
 </html>
