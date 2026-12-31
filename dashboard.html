@@ -1,0 +1,199 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>GAME-_-CHANGZ | DASHBOARD</title>
+<style>
+:root {
+  --bg:#FAFCF7;
+  --light:#EFF4EA;
+  --sage:#DCE8D6;
+  --green:#536B55;
+  --dark:#334B38;
+  --muted:#82947D;
+  --border:#E4EBDD;
+}
+* { box-sizing:border-box; }
+body {
+  margin:0;
+  background:var(--bg);
+  color:var(--dark);
+  font-family:Arial,sans-serif;
+}
+header {
+  background:white;
+  padding:20px 7%;
+  border-bottom:1px solid var(--border);
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+  flex-wrap:wrap;
+  gap:15px;
+}
+.logo { font-size:21px;font-weight:900; }
+.tag { color:var(--muted);font-size:10px;margin-top:5px; }
+nav { display:flex;gap:18px;flex-wrap:wrap; }
+nav a {
+  color:var(--green);
+  text-decoration:none;
+  font-size:12px;
+  font-weight:bold;
+}
+nav a:hover { color:#A0B99A; }
+nav a.active {
+  color:#334B38;
+  border-bottom:2px solid #B9CEB5;
+  padding-bottom:5px;
+}
+main { max-width:1100px;margin:40px auto;padding:0 22px; }
+.heading { margin-bottom:28px; }
+.eyebrow { color:var(--muted);font-size:11px;letter-spacing:2px; }
+h1 { font-size:34px;margin:12px 0 8px; }
+.sub { color:var(--muted);font-size:13px; }
+.stats {
+  display:grid;
+  grid-template-columns:repeat(4,1fr);
+  gap:15px;
+  margin-bottom:25px;
+}
+.card {
+  background:white;
+  border:1px solid var(--border);
+  border-radius:15px;
+  padding:22px;
+}
+.card-title { color:var(--muted);font-size:12px; }
+.card-number { font-size:28px;font-weight:900;margin-top:15px; }
+.card-note { color:var(--muted);font-size:11px;margin-top:8px; }
+.content {
+  display:grid;
+  grid-template-columns:1.3fr 1fr;
+  gap:18px;
+}
+.panel {
+  background:white;
+  border:1px solid var(--border);
+  border-radius:15px;
+  padding:24px;
+}
+.panel h2 { font-size:17px;margin:0 0 20px; }
+.activity {
+  padding:15px 0;
+  border-bottom:1px solid #EDF1E9;
+  font-size:13px;
+}
+.activity:last-child { border:0; }
+.dot {
+  display:inline-block;
+  width:8px;height:8px;
+  border-radius:50%;
+  background:#B9CEB5;
+  margin-right:9px;
+}
+.status {
+  background:var(--light);
+  border-radius:10px;
+  padding:16px;
+  color:var(--green);
+  font-size:13px;
+  line-height:1.8;
+}
+footer {
+  text-align:center;
+  padding:40px;
+  color:var(--muted);
+  font-size:11px;
+}
+@media(max-width:750px) {
+  header { padding:18px 20px; }
+  nav { gap:12px; }
+  nav a { font-size:10px; }
+  .stats { grid-template-columns:repeat(2,1fr); }
+  .content { grid-template-columns:1fr; }
+  main { margin-top:28px; }
+}
+</style>
+</head>
+<body>
+
+<header>
+  <div>
+    <div class="logo">GAME-_-CHANGZ</div>
+    <div class="tag">KAKAO PUBG PC CLAN</div>
+  </div>
+  <nav>
+    <a href="index.html">HOME</a>
+    <a class="active" href="dashboard.html">DASHBOARD</a>
+    <a href="ranking.html">RANKING</a>
+    <a href="team.html">TEAM</a>
+    <a href="notice.html">NOTICE</a>
+    <a href="event.html">EVENT</a>
+  </nav>
+</header>
+
+<main>
+  <section class="heading">
+    <div class="eyebrow">CLAN OVERVIEW</div>
+    <h1>DASHBOARD</h1>
+    <div class="sub">
+      GAME-_-CHANGZ 클랜의 전체 현황을 확인하세요.
+    </div>
+  </section>
+
+  <section class="stats">
+    <div class="card">
+      <div class="card-title">CLAN MEMBERS</div>
+      <div class="card-number">0</div>
+      <div class="card-note">TOTAL MEMBERS</div>
+    </div>
+
+    <div class="card">
+      <div class="card-title">AVERAGE POINTS</div>
+      <div class="card-number">0</div>
+      <div class="card-note">CLAN AVERAGE</div>
+    </div>
+
+    <div class="card">
+      <div class="card-title">TOP RANK</div>
+      <div class="card-number">-</div>
+      <div class="card-note">HIGHEST TIER</div>
+    </div>
+
+    <div class="card">
+      <div class="card-title">CLAN STATUS</div>
+      <div class="card-number">READY</div>
+      <div class="card-note">GAME-_-CHANGZ</div>
+    </div>
+  </section>
+
+  <section class="content">
+    <div class="panel">
+      <h2>CLAN ACTIVITY</h2>
+      <div class="activity">
+        <span class="dot"></span>클랜 대시보드가 준비되었습니다.
+      </div>
+      <div class="activity">
+        <span class="dot"></span>클랜원 랭킹 시스템 준비 중
+      </div>
+      <div class="activity">
+        <span class="dot"></span>자동 전적 업데이트 준비 중
+      </div>
+    </div>
+
+    <div class="panel">
+      <h2>CLAN INFORMATION</h2>
+      <div class="status">
+        <strong>GAME-_-CHANGZ</strong><br>
+        GAME · TEAM · VICTORY<br>
+        KAKAO PUBG PC CLAN<br>
+        <br>
+        우리만의 기록을 만들어 가는 공간
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer>GAME-_-CHANGZ © 2027 · DASHBOARD</footer>
+</body>
+</html>
